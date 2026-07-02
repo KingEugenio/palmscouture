@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-luxury-black: #0A0A0A;
+  --color-luxury-charcoal: #121212;
+  --color-luxury-gray-dark: #333333;
+  --color-luxury-gray-light: #222222;
+  --color-luxury-cream: #0A0A0A;
+  --color-gold-base: #D4AF37;
+  --color-gold-light: #F5E09E;
+  --color-gold-dark: #A69D91;
+}
+
+/* Base resets & custom animations */
+body {
+  background-color: #0A0A0A;
+  color: #F5F2ED;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base elements overrides to guarantee beautiful Artistic Flair dark-mode contrast */
+.bg-white {
+  background-color: #121212 !important;
+}
+
+/* Text alignment overrides for high contrast and modern styling */
+.text-luxury-black {
+  color: #F5F2ED !important;
+}
+
+.hover\:text-luxury-black:hover {
+  color: #0A0A0A !important;
+}
+
+.text-zinc-650, .text-zinc-600, .text-zinc-700 {
+  color: #A69D91 !important;
+}
+
+.border-luxury-gray-light {
+  border-color: #222222 !important;
+}
+
+/* Inputs, Select fields, forms styling for ultra key coherence */
+input, select, textarea {
+  background-color: #161616 !important;
+  color: #F5F2ED !important;
+  border-color: #333333 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #D4AF37 !important;
+}
+
+option {
+  background-color: #121212 !important;
+  color: #F5F2ED !important;
+}
+
+::selection {
+  background-color: #D4AF37 !important;
+  color: #000000 !important;
+}
+
+/* Custom scrollbars matching the quiet luxury aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-luxury-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-luxury-charcoal);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-base);
+}
+
+/* Custom animations for luxury sliders and image reveals */
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-fade {
+  animation: soft-fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Fine-tune interactive overlays */
+.image-zoom-parent:hover img {
+  transform: scale(1.04);
+}
+.image-zoom-parent img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Style Markdown elements beautifully for our blog and AI chats */
+.markdown-body {
+  font-family: var(--font-sans);
+  line-height: 1.8;
+}
+
+.markdown-body p {
+  margin-bottom: 1rem;
+}
+
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body ul, .markdown-body ol {
+  margin-bottom: 1rem;
+  padding-left: 1.25rem;
+}
+
+.markdown-body ul {
+  list-style-type: square;
+}
+
+.markdown-body li {
+  margin-bottom: 0.25rem;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  font-family: var(--font-serif);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  color: var(--color-gold-dark);
+}
